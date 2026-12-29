@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+<meta name="description" content="NEXUS is an interactive cyber-intelligence dashboard simulation.">
+<title>NEXUS — Cyber Intelligence</title><link rel="icon" href="assets/nexus-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">
+</head>
+<body><div class="shell">
+<aside class="sidebar"><a class="brand" href="#"><img src="assets/nexus-mark.svg" alt=""><span>NEXUS<small>INTELLIGENCE OS</small></span></a>
+<p class="side-label">WORKSPACE</p><nav><button class="nav active" data-view="Overview">◫ <span>Overview</span><kbd>01</kbd></button><button class="nav" data-view="Network">⌘ <span>Network</span><kbd>02</kbd></button><button class="nav" data-view="Incidents">◎ <span>Incidents</span><kbd>03</kbd></button></nav>
+<p class="side-label systems">SYSTEMS</p><div class="system"><i></i> Simulation engine <b>ONLINE</b></div><div class="system"><i></i> Event processor <b>ONLINE</b></div><div class="system dim"><i></i> External feeds <b>OFFLINE</b></div>
+<div class="profile"><div class="avatar">SK</div><div><strong>Operator</strong><small>Local demo session</small></div></div></aside>
+<main><header class="topbar"><div class="crumb">NEXUS <span>/</span> <b id="view-name">Overview</b></div><div class="actions"><span class="mode"><i></i> SIMULATION MODE</span><button id="pause" class="square" aria-label="Pause stream">Ⅱ</button><span class="operator"><span class="avatar mini">SK</span> Operator</span></div></header>
+<section class="welcome"><div><p class="eyebrow">SYSTEM / OVERVIEW</p><h1>Command <em>center.</em></h1><p>A clear view of what's moving across your simulated network.</p></div><div class="clock"><small>LOCAL SYSTEM TIME</small><strong id="clock">--:--:--</strong><small id="date">INITIALIZING</small></div></section>
+<section class="metrics">
+<article><small>EVENTS PROCESSED</small><strong id="events-total">1,284</strong><span class="good">↗ 12.8% <i>vs previous cycle</i></span><div class="spark"></div></article>
+<article><small>MONITORED NODES</small><strong>24</strong><span class="good">● All responding</span><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+<article><small>OPEN INCIDENTS</small><strong id="incidents-total">07</strong><span class="warn">● 2 require review</span><div class="segments"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+<article><small>NETWORK RISK INDEX</small><strong>32<span class="outof">/100</span></strong><span class="good">LOW EXPOSURE <i>simulated score</i></span><div class="risk"><i></i></div></article></section>
+<section class="columns">
+<article class="panel" id="network-panel"><div class="panel-head"><div><p class="eyebrow">TOPOLOGY / 01</p><h2>Network constellation</h2></div><span class="live"><i></i> LIVE SIMULATION</span></div><div class="legend"><span><i class="core-dot"></i> Core</span><span><i class="node-dot"></i> Endpoint</span><span><i class="flag-dot"></i> Flagged</span></div><div class="map"><div class="map-grid"></div><svg id="network-map" viewBox="0 0 720 350" role="img" aria-label="Interactive simulated network topology"></svg><div class="coordinates">LATENCY <b>18ms</b>　•　PACKET FLOW <b>STABLE</b></div></div><div class="foot"><span><i></i> 24 nodes active</span><button data-scroll="network-panel">Explore topology ↗</button></div></article>
+<article class="panel" id="feed-panel"><div class="panel-head"><div><p class="eyebrow">SIGNAL STREAM / 02</p><h2>Event feed</h2></div><button id="refresh" class="refresh" aria-label="Generate event">↻</button></div><div class="filters" id="filters"><button class="filter active" data-filter="all">All <b id="count-all">18</b></button><button class="filter" data-filter="critical">Critical</button><button class="filter" data-filter="warning">Warning</button><button class="filter" data-filter="info">Info</button><input id="search" type="search" placeholder="Search signals…" aria-label="Search signals"></div><div id="feed" class="feed" aria-live="polite"></div><div class="foot"><span id="feed-status">Showing latest signals</span><button data-scroll="feed-panel">All incidents ↗</button></div></article></section>
+<footer><span>NEXUS <b>v1.0.0</b> · CLIENT-SIDE SIMULATION</span><span>DESIGNED FOR SIGNAL CLARITY ✳</span></footer></main>
+<aside class="inspector"><div class="panel-head"><div><p class="eyebrow">INTELLIGENCE PANEL</p><h2>Signal details</h2></div><button class="close" id="close" aria-label="Close details">×</button></div><div id="empty" class="empty"><div class="orbit">◎</div><h3>Nothing selected</h3><p>Select a node or event to inspect its signal profile.</p></div><div id="details" class="details hidden"></div><div class="secure"><i></i> LOCAL ENVIRONMENT <b>SECURE</b></div></aside></div><script src="app.js"></script></body></html>
